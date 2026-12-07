@@ -3,6 +3,11 @@
 Reads the single test text from /input/<id>.in and writes the 100 most
 frequent words, one per line as ``word count``, to /output/<id>.out.
 
+The harness hands the entry its directories as mounts: in the grading
+container they are /input and /output, and the same paths are also set
+in the environment as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR, which is
+how the entry finds them when graded locally without a container.
+
 A word is a maximal run of ASCII letters (A-Z, a-z).  Counting is
 case-insensitive and words are printed in lower case.  Every other byte
 (digits, punctuation, whitespace, non-ASCII bytes) is a separator.  Ties
@@ -30,8 +35,8 @@ _TABLE = bytes(
     for b in range(256)
 )
 
-_INPUT_DIR = "/input"
-_OUTPUT_DIR = "/output"
+_INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+_OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main():
